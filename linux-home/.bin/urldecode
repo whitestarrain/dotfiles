@@ -1,8 +1,19 @@
 #!/usr/bin/env bash
 
+if [ $# -gt 0 ]; then
+  input="$*"
+else
+  if read -t 0; then
+    input=$(cat)
+  else
+    echo "Error: Pipe is open but contains no data." >&2
+    exit 1
+  fi
+fi
+
 urldecode() {
   local url_encoded="${1//+/ }"
   printf '%b' "${url_encoded//%/\\x}"
 }
 
-urldecode "$1"
+urldecode "$input"

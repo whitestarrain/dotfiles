@@ -1,5 +1,16 @@
 #!/usr/bin/env bash
 
+if [ $# -gt 0 ]; then
+  input="$*"
+else
+  if read -t 0; then
+    input=$(cat)
+  else
+    echo "Error: Pipe is open but contains no data." >&2
+    exit 1
+  fi
+fi
+
 urlencode() {
   old_lc_collate=$LC_COLLATE
   LC_COLLATE=C
@@ -16,4 +27,4 @@ urlencode() {
   LC_COLLATE=$old_lc_collate
 }
 
-urlencode "$1"
+urlencode "$input"
