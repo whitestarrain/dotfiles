@@ -165,8 +165,8 @@ plugin.config = function()
       ["<Tab>"] = cmp.mapping(function(fallback)
         if luasnip.jumpable(1) then
           luasnip.jump(1)
-        elseif luasnip.expandable() then
-          luasnip.expand()
+        -- elseif luasnip.expandable() then
+        --   luasnip.expand()
         elseif cmp.visible() then
           cmp.select_next_item()
         elseif has_words_before() then
