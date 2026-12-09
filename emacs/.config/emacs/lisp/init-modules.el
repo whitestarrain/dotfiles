@@ -18,6 +18,7 @@
 ;; basic modules
 (require 'wsain-module-clipboard)
 (require 'wsain-module-git)
+(require 'wsain-module-grep)
 (require 'wsain-module-ivy)
 (require 'wsain-module-which-key)
 (require 'wsain-module-org)
