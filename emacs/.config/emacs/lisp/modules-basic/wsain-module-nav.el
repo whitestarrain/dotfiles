@@ -4,6 +4,8 @@
 (with-eval-after-load 'nerd-icons-dired-autoloads
  (setq neo-show-hidden-file t)
  (add-hook 'dired-mode-hook 'nerd-icons-dired-mode))
+(with-eval-after-load 'dired
+  (keymap-set dired-mode-map "-" #'dired-up-directory))
 
 ;; use treemacs-add-and-display-current-project-exclusively
 (straight-use-package 'treemacs)
